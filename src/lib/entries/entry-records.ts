@@ -12,6 +12,7 @@ import {
   type AthleteClass,
   type Division,
 } from "./entry-divisions";
+import { formatBirthDateLabel } from "./birth-date-display";
 
 export type RecordDivision = Division | "legacy";
 
@@ -55,6 +56,8 @@ export type AthleteRecord = {
   kana: string;
   gender: string;
   birthDate: Date | null;
+  // 管理画面に表示する生年月日（例: 「1990年4月15日」「未登録」「確認が必要」）。公開データには含めない。
+  birthDateLabel: string;
   guardianName: string;
   // 選手または申込全体が取消済みの場合は "cancelled"。
   status: RecordStatus;
@@ -169,6 +172,7 @@ function mapV2Athlete(
     kana: stringField(athlete, "kana"),
     gender: stringField(athlete, "gender"),
     birthDate: parseBirthDate(athlete.birthDate, toDate),
+    birthDateLabel: formatBirthDateLabel(athlete.birthDate),
     guardianName: stringField(athlete, "guardianName"),
     ...toStatus(athleteCancel),
     divisionEntries,
@@ -192,6 +196,7 @@ function mapLegacyAthlete(
     kana: stringField(athlete, "kana"),
     gender: stringField(athlete, "gender"),
     birthDate: parseBirthDate(athlete.birthDate, toDate),
+    birthDateLabel: formatBirthDateLabel(athlete.birthDate),
     guardianName: "",
     ...toStatus(athleteCancel),
     divisionEntries: [

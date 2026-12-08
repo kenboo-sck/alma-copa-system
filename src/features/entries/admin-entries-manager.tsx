@@ -99,6 +99,8 @@ type AdminEntry = {
   email: string;
   phone: string;
   birthDate: Date | null;
+  // 一覧・詳細に表示する生年月日（代表者申込では各選手の値）。
+  birthDateLabel: string;
   gym: string;
   gender: string;
   guardianName: string;
@@ -263,6 +265,7 @@ function mapEntrySnapshotToAdminEntries(
     name: athlete.name,
     kana: athlete.kana,
     birthDate: athlete.birthDate,
+    birthDateLabel: athlete.birthDateLabel,
     gender: athlete.gender,
     guardianName: athlete.guardianName,
     format: athlete.format,
@@ -2225,6 +2228,10 @@ export function AdminEntriesManager({
                           </dd>
                         </div>
                         <div className="sm:col-span-3">
+                          <dt className="text-xs text-zinc-500">生年月日</dt>
+                          <dd className="mt-1 text-zinc-200">{entry.birthDateLabel}</dd>
+                        </div>
+                        <div className="sm:col-span-3">
                           <dt className="text-xs text-zinc-500">出場内容</dt>
                           <dd className="mt-1 text-zinc-200">
                             <EntryDivisionLines entry={entry} />
@@ -2283,7 +2290,9 @@ export function AdminEntriesManager({
                         <th className="px-4 py-3 font-semibold">選択</th>
                         <th className="px-4 py-3 font-semibold">氏名</th>
                         <th className="px-4 py-3 font-semibold">大会</th>
-                        <th className="px-4 py-3 font-semibold">種別 / 性別</th>
+                        <th className="px-4 py-3 font-semibold">
+                          種別 / 性別 / 生年月日
+                        </th>
                         <th className="px-4 py-3 font-semibold">出場内容</th>
                         <th className="px-4 py-3 font-semibold">支払</th>
                         <th className="px-4 py-3 font-semibold">受付</th>
@@ -2325,6 +2334,9 @@ export function AdminEntriesManager({
                             <p>{entryTypeLabels[entry.entryType]}</p>
                             <p className="mt-1 text-xs text-zinc-400">
                               {getAthleteGenderLabel(entry.gender)}
+                            </p>
+                            <p className="mt-1 whitespace-nowrap text-xs text-zinc-400">
+                              {entry.birthDateLabel}
                             </p>
                           </td>
                           <td className="px-4 py-4 text-zinc-300">
@@ -2429,6 +2441,10 @@ export function AdminEntriesManager({
                     </dd>
                   </div>
                   <div>
+                    <dt className="text-xs text-zinc-500">生年月日</dt>
+                    <dd className="mt-1 text-zinc-200">{entry.birthDateLabel}</dd>
+                  </div>
+                  <div>
                     <dt className="text-xs text-zinc-500">受付</dt>
                     <dd className="mt-1 text-zinc-200">
                       {receptionStatusLabels[entry.receptionStatus]}
@@ -2501,7 +2517,7 @@ export function AdminEntriesManager({
                     </th>
                     <th className="px-4 py-3 font-semibold">氏名</th>
                     <th className="px-4 py-3 font-semibold">大会</th>
-                    <th className="px-4 py-3 font-semibold">種別 / 性別</th>
+                    <th className="px-4 py-3 font-semibold">種別 / 性別 / 生年月日</th>
                     <th className="px-4 py-3 font-semibold">出場内容</th>
                     <th className="px-4 py-3 font-semibold">支払</th>
                     <th className="px-4 py-3 font-semibold">受付</th>
@@ -2538,6 +2554,9 @@ export function AdminEntriesManager({
                         <p>{entryTypeLabels[entry.entryType]}</p>
                         <p className="mt-1 text-xs text-zinc-400">
                           {getAthleteGenderLabel(entry.gender)}
+                        </p>
+                        <p className="mt-1 whitespace-nowrap text-xs text-zinc-400">
+                          {entry.birthDateLabel}
                         </p>
                       </td>
                       <td className="px-4 py-4 text-zinc-300">

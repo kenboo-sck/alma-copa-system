@@ -48,6 +48,7 @@ import {
   ENTRY_EMAIL_STATE_LABELS,
   getEntryEmailState,
 } from "@/lib/entries/entry-email-status";
+import { formatBirthDateLabel } from "@/lib/entries/birth-date-display";
 import { db } from "@/lib/firebase/client";
 import { collections } from "@/lib/firebase/collections";
 import {
@@ -1595,7 +1596,8 @@ export function AdminEntryDetail({ entryId }: { entryId: string }) {
                     </div>
                     <p className="mt-1 text-xs text-zinc-500">
                       {str(athlete, "kana")} / {getGenderLabel(str(athlete, "gender"))}{" "}
-                      / {isV2 ? ATHLETE_CLASS_LABELS[athleteClass] : "区分なし"}
+                      / 生年月日: {formatBirthDateLabel(athlete.birthDate)} /{" "}
+                      {isV2 ? ATHLETE_CLASS_LABELS[athleteClass] : "区分なし"}
                       {str(athlete, "guardianName")
                         ? ` / 保護者: ${str(athlete, "guardianName")}`
                         : ""}
