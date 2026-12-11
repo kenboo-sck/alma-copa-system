@@ -20,10 +20,13 @@ import {
 } from "@/lib/entries/entry-accounting";
 import type { AthleteInputValues } from "@/lib/entries/entry-athlete-schema";
 import {
+  ADULT_AGE_CATEGORY,
   ATHLETE_CLASS_LABELS,
   DIVISION_LABELS,
   buildLegacySummaryFields,
+  calculateAgeOnDate,
   checkAthleteAge,
+  isJuvenileAge,
   describeAthleteEntries,
   describeDivisionEntry,
   getCategoryOptions,
@@ -348,13 +351,33 @@ function validateDivisionEntry(
   }
 }
 
-function checkAge(athlete: DataRecord, eventDate: Date | null) {
+// 操作前の時点で、有効な部門のうちアダルトで保存されている部門。
+// 管理者がジュブナイルからアダルトへ変更済みの部門を、以降の編集でも拒否しないために使う。
+function activeAdultDivisions(athlete: DataRecord): Division[] {
+  if (!isV2StoredAthlete(athlete) || isCancelledItem(athlete)) {
+    return [];
+  }
+
+  return getActiveDivisions(athlete).filter(
+    (division) =>
+      isRecord(athlete[division]) &&
+      (athlete[division] as DataRecord).ageCategory === ADULT_AGE_CATEGORY,
+  );
+}
+
+// juvenileToAdultDivisions: ジュブナイル該当年齢でもアダルトを認める部門。
+// 管理者操作（カテゴリーの変更・部門の追加）からだけ指定する。
+function checkAge(
+  athlete: DataRecord,
+  eventDate: Date | null,
+  juvenileToAdultDivisions: readonly Division[] = [],
+) {
   const normalized = toActiveNormalized(athlete);
   if (!normalized || !eventDate) {
     return;
   }
 
-  const issues = checkAthleteAge(normalized, eventDate);
+  const issues = checkAthleteAge(normalized, eventDate, { juvenileToAdultDivisions });
   if (issues.length > 0) {
     fail(400, "age_category_mismatch", issues[0].message);
   }
@@ -471,6 +494,10 @@ function planOperation(
       }
 
       validateDivisionEntry(athleteClass, operation.division, operation.entry);
+      // 変更済みのアダルト部門は拒否しない。追加する部門には例外を認めない。
+      const approvedAdultDivisions = activeAdultDivisions(athlete).filter(
+        (division) => division !== operation.division,
+      );
       plan.before = existing ?? null;
       athlete[operation.division] = {
         ageCategory: operation.entry.ageCategory,
@@ -487,7 +514,7 @@ function planOperation(
         addedAt: new Date(),
       };
       athlete.divisionSelection = "both";
-      checkAge(athlete, eventDate);
+      checkAge(athlete, eventDate, approvedAdultDivisions);
       plan.after = athlete[operation.division];
       plan.athletes = athletes;
       const value = divisionValue(athlete, operation.division, unitPrice);
@@ -619,8 +646,22 @@ function planOperation(
         fail(409, "no_change", "カテゴリーは変更されていません。");
       }
 
+      // 管理者の判断で、ジュブナイル該当年齢の選手を対象の部門だけアダルトにできる。
+      // ほかの部門は、変更前からアダルトで保存されている（変更済みの）部門だけ拒否しない。
+      const approvedAdultDivisions = [
+        ...new Set<Division>([...activeAdultDivisions(athlete), operation.division]),
+      ];
+      const age = eventDate
+        ? calculateAgeOnDate(birthDateInput(athlete), eventDate)
+        : null;
+      const isJuvenileToAdult =
+        age !== null &&
+        isJuvenileAge(athlete.athleteClass as AthleteClass, age) &&
+        entry.ageCategory !== ADULT_AGE_CATEGORY &&
+        operation.ageCategory === ADULT_AGE_CATEGORY;
+
       Object.assign(entry, afterValues);
-      checkAge(athlete, eventDate);
+      checkAge(athlete, eventDate, approvedAdultDivisions);
       plan.before = beforeValues;
       plan.after = afterValues;
       plan.athletes = athletes;
@@ -642,8 +683,18 @@ function planOperation(
             (key) =>
               `${labels[key]}: ${String(beforeValues[key as keyof typeof beforeValues])} → ${String(afterValues[key as keyof typeof afterValues])}`,
           ),
+        ...(isJuvenileToAdult
+          ? [
+              `大会当日${age}歳（ジュブナイル該当年齢）の選手を、管理者の判断でアダルトへ変更（生年月日は変更なし）`,
+            ]
+          : []),
         "料金の変更はありません。",
       );
+      if (isJuvenileToAdult) {
+        plan.warnings.push(
+          `この選手は大会当日${age}歳で、本来はジュブナイルに該当します。管理者の判断により、${DIVISION_LABELS[operation.division]}だけをアダルトへ変更します。生年月日・料金・入金記録・支払状態は変更しません。`,
+        );
+      }
       break;
     }
 

@@ -512,10 +512,31 @@ export function getAllowedAgeCategories(athleteClass: AthleteClass, age: number)
     .map((rule) => rule.label);
 }
 
+export const JUVENILE_AGE_CATEGORY = "ジュブナイル";
+export const ADULT_AGE_CATEGORY = "アダルト";
+
+// 大人の選手が、大会当日の年齢でジュブナイル（年上の出場不可の区分）に該当するか。
+export function isJuvenileAge(athleteClass: AthleteClass, age: number) {
+  if (athleteClass !== "adult") {
+    return false;
+  }
+
+  const allowed = getAllowedAgeCategories(athleteClass, age);
+  return allowed.length === 1 && allowed[0] === JUVENILE_AGE_CATEGORY;
+}
+
+export type AthleteAgeCheckOptions = {
+  // ジュブナイル該当年齢でもアダルトを認める部門。
+  // 管理者が個別に承認した部門だけを、管理者操作のサーバー処理から指定する。
+  // 既定は空（例外なし）。一般の申込の処理からは指定しない。
+  juvenileToAdultDivisions?: readonly Division[];
+};
+
 // 大会開催日時点の年齢と、大人／キッズ・年齢区分の整合を確認する。
 export function checkAthleteAge(
   athlete: NormalizedAthlete,
   referenceDate: Date,
+  options: AthleteAgeCheckOptions = {},
 ): AthleteIssue[] {
   const age = calculateAgeOnDate(athlete.birthDate, referenceDate);
 
@@ -548,11 +569,17 @@ export function checkAthleteAge(
     ];
   }
 
-  const allowed = getAllowedAgeCategories(athlete.athleteClass, age);
+  const baseAllowed = getAllowedAgeCategories(athlete.athleteClass, age);
+  const juvenileAge = isJuvenileAge(athlete.athleteClass, age);
+  const exceptions = options.juvenileToAdultDivisions ?? [];
   const issues: AthleteIssue[] = [];
 
   for (const division of getSelectedDivisions(athlete.divisionSelection)) {
     const entry = athlete[division];
+    const allowed =
+      juvenileAge && exceptions.includes(division)
+        ? [...baseAllowed, ADULT_AGE_CATEGORY]
+        : baseAllowed;
 
     if (entry && !allowed.includes(entry.ageCategory)) {
       issues.push({
