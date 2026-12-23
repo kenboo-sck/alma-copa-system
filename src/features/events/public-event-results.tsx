@@ -1,6 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { PublicEventBracket } from "./public-event-bracket";
+
+import { layoutBracket } from "@/lib/event-results/bracket-layout";
 import { resolveTournament } from "@/lib/event-results/resolve-tournament";
 import type {
   BracketSlot,
@@ -177,32 +180,42 @@ function TournamentMatches({ category, matches }: { category: IndividualCategory
     return <AthleteName athlete={athlete} state={state} />;
   }
 
+  const layout = layoutBracket(matches);
+
   return (
     <div>
-      {rounds.map((round) => (
-        <section key={round.label}>
-          <h5 className="border-y border-white/[0.06] bg-white/[0.02] px-4 py-1.5 text-xs font-bold tracking-[0.12em] text-alma-gold/90 sm:px-5">
-            {round.label}
-          </h5>
-          <ol className="divide-y divide-white/[0.06]">
-            {round.matchIds.map((matchId) => {
-              const match = matchById.get(matchId);
-              if (!match) {
-                return null;
-              }
-              const winner = winnerOf(match.id);
-              return (
-                <MatchRow
-                  key={match.id}
-                  label={match.label}
-                  hasResult={winner !== null}
-                  sides={[slotContent(match.slots[0], winner), slotContent(match.slots[1], winner)]}
-                />
-              );
-            })}
-          </ol>
-        </section>
-      ))}
+      {/* PC・タブレットはトーナメント表、スマートフォンは回戦ごとの一覧。 */}
+      {layout ? (
+        <div className="hidden md:block">
+          <PublicEventBracket layout={layout} matches={matches} winnerOf={winnerOf} />
+        </div>
+      ) : null}
+      <div className={layout ? "md:hidden" : undefined}>
+        {rounds.map((round) => (
+          <section key={round.label}>
+            <h5 className="border-y border-white/[0.06] bg-white/[0.02] px-4 py-1.5 text-xs font-bold tracking-[0.12em] text-alma-gold/90 sm:px-5">
+              {round.label}
+            </h5>
+            <ol className="divide-y divide-white/[0.06]">
+              {round.matchIds.map((matchId) => {
+                const match = matchById.get(matchId);
+                if (!match) {
+                  return null;
+                }
+                const winner = winnerOf(match.id);
+                return (
+                  <MatchRow
+                    key={match.id}
+                    label={match.label}
+                    hasResult={winner !== null}
+                    sides={[slotContent(match.slots[0], winner), slotContent(match.slots[1], winner)]}
+                  />
+                );
+              })}
+            </ol>
+          </section>
+        ))}
+      </div>
     </div>
   );
 }
