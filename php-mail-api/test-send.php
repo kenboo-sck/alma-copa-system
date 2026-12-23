@@ -20,7 +20,7 @@ function api_url(): string
     return request_origin() . $directory . '/send-entry-mail.php?debug=1';
 }
 
-function post_json(string $url, array $payload): array
+function post_json(string $url, array $payload, string $token): array
 {
     $body = json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     if ($body === false) {
@@ -33,7 +33,7 @@ function post_json(string $url, array $payload): array
     $context = stream_context_create([
         'http' => [
             'method' => 'POST',
-            'header' => "Content-Type: application/json\r\n",
+            'header' => "Content-Type: application/json\r\nX-Mail-Api-Token: " . $token . "\r\n",
             'content' => $body,
             'ignore_errors' => true,
             'timeout' => 20,
@@ -59,6 +59,8 @@ $result = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $to = trim((string) ($_POST['to'] ?? ''));
+    // 改行を除き、ヘッダーに余分な行を追加できないようにする。
+    $token = str_replace(["\r", "\n"], '', (string) ($_POST['token'] ?? ''));
     $payload = [
         'to' => $to,
         'subject' => 'COPA ALMA PHP Mail API Test',
@@ -66,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'text' => 'COPA ALMA PHP Mail API test message.',
     ];
     $defaultTo = $to;
-    $result = post_json(api_url(), $payload);
+    $result = post_json(api_url(), $payload, $token);
 }
 ?>
 <!doctype html>
@@ -89,6 +91,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <h1>COPA ALMA PHP Mail API Test</h1>
       <p>API URL: <?= h(api_url()) ?></p>
       <form method="post">
+        <label>
+          Token（config.php の PHP_MAIL_API_TOKEN）
+          <input name="token" type="password" required autocomplete="off">
+        </label>
         <label>
           To
           <input name="to" type="email" required value="<?= h($defaultTo) ?>" placeholder="your-address@example.com">

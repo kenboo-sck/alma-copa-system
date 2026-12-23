@@ -63,6 +63,11 @@
 
       <form id="form">
         <label>
+          Token（config.php の PHP_MAIL_API_TOKEN）
+          <input id="token" type="password" required autocomplete="off" />
+        </label>
+
+        <label>
           To
           <input id="to" type="email" required placeholder="your-address@example.com" />
         </label>
@@ -109,6 +114,7 @@
             method: "POST",
             headers: {
               "Content-Type": "application/json",
+              "X-Mail-Api-Token": document.getElementById("token").value,
             },
             body: JSON.stringify(payload),
           });

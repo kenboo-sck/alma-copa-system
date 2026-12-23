@@ -1,6 +1,10 @@
 <?php
 
 return [
+    // このAPIを呼べる相手を確認するための合言葉（32文字以上のランダムな文字列）です。
+    // Next.js側（Vercel）の環境変数 PHP_MAIL_API_TOKEN と同じ値にします。
+    'PHP_MAIL_API_TOKEN' => 'change-me',
+
     // お名前.comのメールサーバー名です。例: smtp.copa-alma.com
     'SMTP_HOST' => 'smtp.example.com',
 
