@@ -272,10 +272,17 @@ function CategoryCard({ category }: { category: IndividualCategory }) {
           {category.title}
         </h4>
         <span className="shrink-0 pt-0.5 text-right text-xs font-semibold leading-5 text-zinc-400">
-          {countAthletes(category)}名
-          <span className="block text-[0.7rem] font-medium text-zinc-500">
-            {FORMAT_LABELS[category.bracket.format]}
-          </span>
+          {/* 入賞者のみのカテゴリーは、組み合わせ表の人数が当日と合わない場合があるため人数も出さない。 */}
+          {category.podiumOnly ? (
+            "入賞者のみ"
+          ) : (
+            <>
+              {countAthletes(category)}名
+              <span className="block text-[0.7rem] font-medium text-zinc-500">
+                {FORMAT_LABELS[category.bracket.format]}
+              </span>
+            </>
+          )}
         </span>
       </header>
       <Podium podium={category.podium} />
@@ -284,7 +291,7 @@ function CategoryCard({ category }: { category: IndividualCategory }) {
           ※{category.note}
         </p>
       ) : null}
-      <CategoryMatches category={category} />
+      {category.podiumOnly ? null : <CategoryMatches category={category} />}
     </article>
   );
 }
@@ -490,7 +497,7 @@ export function PublicEventResultsView({ results }: PublicEventResultsViewProps)
         </div>
 
         <div className="mt-10 space-y-1 text-xs leading-6 text-zinc-500">
-          <p>● は試合の勝者です。勝敗は大会結果（入賞者）から確定できた試合だけを載せています。</p>
+          <p>● は試合の勝者です。</p>
           {results.footnote ? <p>{results.footnote}</p> : null}
         </div>
       </section>

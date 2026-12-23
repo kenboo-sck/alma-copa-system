@@ -401,6 +401,8 @@ const giMenAdult: IndividualCategory[] = [
         match("37", "2マット37試合目", from("31"), from("33")),
       ],
     },
+    note: "勝敗を確認できない試合があるため、入賞者のみ掲載しています。",
+    podiumOnly: true,
   },
   {
     id: "gi-adult-blue-feather",
@@ -468,8 +470,7 @@ const giMenAdult: IndividualCategory[] = [
 
 // ---- 男子Gi マスター（大会結果 3/4） ----
 
-const MISMATCH_NOTE =
-  "組み合わせ表と大会結果の選手が一致しないため、試合ごとの勝敗は掲載していません（当日の変更によるものと思われます）。";
+const MISMATCH_NOTE = "組み合わせ表と大会結果が一致しないため、入賞者のみ掲載しています。";
 
 const giMenMaster: IndividualCategory[] = [
   final2(
@@ -510,6 +511,7 @@ const giMenMaster: IndividualCategory[] = [
       matches: [match("28", "2マット28試合目", slot("北村日", CHIBA), slot("齋藤 研", GYMNA))],
     },
     note: MISMATCH_NOTE,
+    podiumOnly: true,
   },
   {
     id: "gi-m1-blue-light-feather",
@@ -632,6 +634,7 @@ const giMenMaster: IndividualCategory[] = [
       ],
     },
     note: MISMATCH_NOTE,
+    podiumOnly: true,
   },
   {
     id: "gi-m3-white-feather",
@@ -708,7 +711,8 @@ const giWomen: IndividualCategory[] = [
       format: "tournament",
       matches: [match("56", "2マット56試合目", slot("杉原 綾子", OL), slot("舘 文恵", AFGB))],
     },
-    note: "大会結果には優勝者のみが記載されているため、試合の勝敗は掲載していません。",
+    note: "大会結果には優勝者のみが記載されているため、入賞者のみ掲載しています。",
+    podiumOnly: true,
   },
 ];
 

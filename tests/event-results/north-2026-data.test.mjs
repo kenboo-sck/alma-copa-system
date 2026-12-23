@@ -38,3 +38,29 @@ test("NORTH 2026 は個人戦47カテゴリー・団体戦6カテゴリー", () 
   assert.equal(copaAlmaNorth2026.individual.length, 47);
   assert.equal(copaAlmaNorth2026.teams.length, 6);
 });
+
+// クライアントの方針「不明なところは掲載しない」: 勝者が分からない試合が 1 つでもある
+// トーナメントは対戦表を出さず（podiumOnly）、入賞者だけを載せる。
+test("NORTH 2026 の対戦表を出すトーナメントは、全試合の勝者が確定する", () => {
+  for (const category of copaAlmaNorth2026.individual) {
+    if (category.bracket.format !== "tournament" || category.podiumOnly) {
+      continue;
+    }
+    const { winners, problems } = resolveTournament(category.bracket.matches, category.podium);
+    assert.deepEqual(problems, [], category.title);
+    const unknown = Object.entries(winners).filter(([, winner]) => !winner).map(([id]) => id);
+    assert.deepEqual(unknown, [], `${category.title} の勝者不明の試合`);
+  }
+});
+
+test("NORTH 2026 の入賞者のみ掲載は4カテゴリー", () => {
+  assert.deepEqual(
+    copaAlmaNorth2026.individual.filter((category) => category.podiumOnly).map((category) => category.title),
+    [
+      "アダルト 白帯 無差別級",
+      "マスター1 白帯 無差別級",
+      "マスター2 白帯 無差別級",
+      "女子Gi マスター5 白帯 ライトフェザー級",
+    ],
+  );
+});

@@ -50,6 +50,9 @@ export type IndividualCategory = {
   bracket: CategoryBracket;
   // 食い違い・欠場などの注記（画面に表示する）
   note?: string;
+  // true なら対戦表を出さず、入賞者だけを載せる（不明なところは掲載しない方針）。
+  // 組み合わせ表と結果が合わない、または勝者が分からない試合がある場合に使う。
+  podiumOnly?: true;
 };
 
 export type TeamEntry = { name: string; members: string[] };
