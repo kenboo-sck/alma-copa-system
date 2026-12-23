@@ -66,6 +66,7 @@ export const localEnv = {
   // メール: ローカルの代替サーバーが受け取って一覧表示する（実際には送信しない）。
   MAIL_PROVIDER: "php",
   PHP_MAIL_API_URL: `${STUB_URL}/mail/send`,
+  PHP_MAIL_API_TOKEN: "local-dummy-token-not-a-real-secret",
   MAIL_PROVIDER_API_KEY: "local-unused",
   ADMIN_NOTIFICATION_EMAIL: "organizer@example.test",
   MAIL_FROM_ADDRESS: "COPA ALMA LOCAL <local@example.test>",

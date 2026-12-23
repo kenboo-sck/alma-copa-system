@@ -2,22 +2,18 @@
 
 declare(strict_types=1);
 
-ini_set('display_errors', '1');
-ini_set('display_startup_errors', '1');
+ini_set('display_errors', '0');
+ini_set('display_startup_errors', '0');
 error_reporting(E_ALL);
 
 /*
- * SMTP settings for rental server deployment.
- * Edit these values directly when environment variables or config.php are not available.
+ * SMTPのパスワードやトークンは、このファイルに書かないこと（Gitで公開されるため）。
+ * サーバー上の config.php にだけ設定する。項目は config.sample.php を参照。
  */
-$directConfig = [
-    'SMTP_HOST' => 'smtp15.gmoserver.jp',
-    'SMTP_PORT' => 587,
-    'SMTP_USER' => 'noreply@copa-alma.com',
-    'SMTP_PASSWORD' => 'm#0UqWJW',
-    'MAIL_FROM_ADDRESS' => 'noreply@copa-alma.com',
-    'MAIL_FROM_NAME' => 'COPA ALMA',
-];
+const MAIL_API_TOKEN_MIN_LENGTH = 32;
+
+// トークンを確認できたリクエストにだけ、エラーの詳細やデバッグ情報を返す。
+$isAuthorized = false;
 
 ob_start();
 
@@ -45,6 +41,10 @@ function fatal_json_response(array $error): void
     $line = isset($error['line']) ? (int) $error['line'] : null;
 
     api_error_log('fatal error: ' . $message . ($file ? ' in ' . $file . ':' . $line : ''));
+
+    if (!$GLOBALS['isAuthorized']) {
+        json_response(500, ['success' => false, 'error' => 'Internal server error.']);
+    }
 
     json_response(500, [
         'success' => false,
@@ -90,6 +90,10 @@ function config_value(array $config, string $key, ?string $default = null): ?str
 
 function debug_enabled(array $config): bool
 {
+    if (!$GLOBALS['isAuthorized']) {
+        return false;
+    }
+
     $value = config_value($config, 'MAIL_API_DEBUG', 'false');
     return $value === '1' || strtolower((string) $value) === 'true' || ($_GET['debug'] ?? '') === '1';
 }
@@ -169,13 +173,6 @@ function is_origin_allowed(string $origin, array $allowedOrigins): bool
 }
 
 try {
-    $autoloadPath = __DIR__ . '/vendor/autoload.php';
-    if (!is_file($autoloadPath)) {
-        throw new RuntimeException('PHPMailer autoload.php was not found: ' . $autoloadPath);
-    }
-
-    require $autoloadPath;
-
     $config = [];
     $configPath = __DIR__ . '/config.php';
     if (is_file($configPath)) {
@@ -184,7 +181,6 @@ try {
             $config = $loadedConfig;
         }
     }
-    $config = array_merge($config, $directConfig);
 
     $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
     $allowedOrigins = allowed_origins($config);
@@ -193,7 +189,7 @@ try {
         header('Vary: Origin');
     }
     header('Access-Control-Allow-Methods: POST, OPTIONS');
-    header('Access-Control-Allow-Headers: Content-Type');
+    header('Access-Control-Allow-Headers: Content-Type, X-Mail-Api-Token');
     header('Access-Control-Max-Age: 86400');
 
     if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
@@ -206,6 +202,32 @@ try {
             'error' => 'Method not allowed.',
         ], $config);
     }
+
+    // Authorization ヘッダーは共用サーバーで PHP に渡らないことがあるため、専用のヘッダーを使う。
+    $expectedToken = (string) config_value($config, 'PHP_MAIL_API_TOKEN', '');
+    if (strlen($expectedToken) < MAIL_API_TOKEN_MIN_LENGTH) {
+        api_error_log('PHP_MAIL_API_TOKEN is missing or too short in config.php.');
+        json_response(503, [
+            'success' => false,
+            'error' => 'Mail API token is not configured.',
+        ]);
+    }
+
+    if (!hash_equals($expectedToken, (string) ($_SERVER['HTTP_X_MAIL_API_TOKEN'] ?? ''))) {
+        json_response(401, [
+            'success' => false,
+            'error' => 'Unauthorized.',
+        ]);
+    }
+
+    $isAuthorized = true;
+
+    $autoloadPath = __DIR__ . '/vendor/autoload.php';
+    if (!is_file($autoloadPath)) {
+        throw new RuntimeException('PHPMailer autoload.php was not found: ' . $autoloadPath);
+    }
+
+    require $autoloadPath;
 
     $rawBody = file_get_contents('php://input');
     $payload = json_decode($rawBody === false ? '' : $rawBody, true);
@@ -303,7 +325,7 @@ try {
 
     $payload = [
         'success' => false,
-        'error' => $error->getMessage(),
+        'error' => $isAuthorized ? $error->getMessage() : 'Internal server error.',
     ];
 
     if (isset($config) && is_array($config) && debug_enabled($config)) {
@@ -313,14 +335,6 @@ try {
             'line' => $error->getLine(),
             'trace' => $error->getTraceAsString(),
         ]);
-    } elseif (($_GET['debug'] ?? '') === '1') {
-        $payload['debug'] = [
-            'exception' => get_class($error),
-            'file' => $error->getFile(),
-            'line' => $error->getLine(),
-            'trace' => $error->getTraceAsString(),
-            'phpVersion' => PHP_VERSION,
-        ];
     }
 
     json_response(500, $payload);

@@ -55,6 +55,7 @@ Stripe Checkout、Firestore 保存、決済前の重複チェック、完了メ�
 
 - `MAIL_PROVIDER`
 - `PHP_MAIL_API_URL`
+- `PHP_MAIL_API_TOKEN`（サーバー上の `config.php` と同じ値。詳細は `php-mail-api/README.md`）
 - `MAIL_PROVIDER_API_KEY`
 - `ADMIN_NOTIFICATION_EMAIL`
 - `MAIL_FROM_ADDRESS`

@@ -43,6 +43,11 @@ function getPhpMailApiUrl() {
   return process.env.PHP_MAIL_API_URL ?? "";
 }
 
+// PHP 側（config.php）と同じ値を設定する。一致しない送信依頼は PHP 側が拒否する。
+function getPhpMailApiToken() {
+  return process.env.PHP_MAIL_API_TOKEN?.trim() ?? "";
+}
+
 function escapeHtml(value: string) {
   return value
     .replaceAll("&", "&amp;")
@@ -88,6 +93,9 @@ function getEnvironmentStatus(): EmailEnvironmentStatus {
   }
 
   const warnings: string[] = [];
+  if (provider === "php" && !getPhpMailApiToken()) {
+    warnings.push("PHP_MAIL_API_TOKEN が未設定です。PHP 側で送信を拒否されます。");
+  }
   if (
     provider === "resend" &&
     process.env.MAIL_PROVIDER_API_KEY &&
@@ -532,6 +540,7 @@ async function sendPhpEmail(
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      "X-Mail-Api-Token": getPhpMailApiToken(),
     },
     body: JSON.stringify({
       to,

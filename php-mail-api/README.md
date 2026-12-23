@@ -78,6 +78,7 @@ https://mail.copa-alma.com/api/test-send.php
 
 ```php
 return [
+    'PHP_MAIL_API_TOKEN' => 'change-me',
     'SMTP_HOST' => 'smtp.example.com',
     'SMTP_PORT' => 587,
     'SMTP_USER' => 'mail@example.com',
@@ -90,6 +91,14 @@ return [
     ],
     'MAIL_API_DEBUG' => false,
 ];
+```
+
+`PHP_MAIL_API_TOKEN`: このAPIを呼べる相手を確認するための合言葉です。32文字以上のランダムな文字列にし、Next.js側（Vercel）の環境変数 `PHP_MAIL_API_TOKEN` と同じ値を設定します。未設定・短すぎる場合は `503`、一致しない場合は `401` を返し、メールは送信しません。
+
+合言葉の作成例（PowerShell）:
+
+```powershell
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
 `SMTP_HOST`: お名前.comのSMTPサーバー名です。メールアカウント作成画面やメール設定情報に表示されるSMTPサーバーを入れます。
@@ -106,9 +115,21 @@ return [
 
 `CORS_ALLOWED_ORIGINS`: ブラウザからこのAPIを直接呼べるサイトです。本番は `https://copa-alma.com`、Vercel preview検証用に `https://*.vercel.app` を許可しています。
 
-`MAIL_API_DEBUG`: `true` にすると、エラー時のレスポンスに `method` / `contentType` / SMTP設定有無 / JSON parse結果などのデバッグ情報を含めます。`SMTP_PASSWORD` の値は出力しません。調査後は `false` に戻してください。`config.php` を変更できない一時確認では `?debug=1` を付けても同じデバッグ情報を返します。
+`MAIL_API_DEBUG`: `true` にすると、エラー時のレスポンスに `method` / `contentType` / SMTP設定有無 / JSON parse結果などのデバッグ情報を含めます。`SMTP_PASSWORD` の値は出力しません。調査後は `false` に戻してください。`?debug=1` を付けても同じ情報を返します。どちらも、正しい合言葉を付けたリクエストにだけ返します。
+
+## 合言葉（トークン）の導入手順
+
+メールが止まる時間を短くするため、次の順番で行います。
+
+1. 合言葉を作成し、Vercelの環境変数 `PHP_MAIL_API_TOKEN` に設定します。
+2. Next.jsをデプロイします（古いPHPは合言葉を無視するため、この時点では従来どおり送信されます）。
+3. サーバー上の `config.php` に、同じ合言葉と現在のSMTP設定をすべて記入します。
+4. `send-entry-mail.php`、`test-send.html`、`test-send.php` を新しいものに置き換えます。
+5. `test-send.html` で、合言葉が正しいときだけ送信できることを確認します。
 
 ## API仕様
+
+リクエストヘッダー `X-Mail-Api-Token` に合言葉を付けます。
 
 POST JSON:
 
@@ -152,6 +173,7 @@ POST JSON:
 ```bash
 curl -i -X POST "https://mail.copa-alma.com/api/send-entry-mail.php" \
   -H "Content-Type: application/json" \
+  -H "X-Mail-Api-Token: $PHP_MAIL_API_TOKEN" \
   -d '{
     "to": "your-address@example.com",
     "subject": "COPA ALMA メールAPIテスト",
@@ -165,6 +187,7 @@ curl -i -X POST "https://mail.copa-alma.com/api/send-entry-mail.php" \
 ```bash
 curl -i -X POST "https://mail.copa-alma.com/api/send-entry-mail.php?debug=1" \
   -H "Content-Type: application/json" \
+  -H "X-Mail-Api-Token: $PHP_MAIL_API_TOKEN" \
   -d '{
     "to": "your-address@example.com",
     "subject": "COPA ALMA メールAPIデバッグテスト",
@@ -187,6 +210,7 @@ Invoke-RestMethod `
   -Uri "https://mail.copa-alma.com/api/send-entry-mail.php" `
   -Method POST `
   -ContentType "application/json" `
+  -Headers @{ "X-Mail-Api-Token" = $env:PHP_MAIL_API_TOKEN } `
   -Body $body
 ```
 
@@ -197,6 +221,7 @@ await fetch("https://mail.copa-alma.com/api/send-entry-mail.php", {
   method: "POST",
   headers: {
     "Content-Type": "application/json",
+    "X-Mail-Api-Token": process.env.PHP_MAIL_API_TOKEN,
   },
   body: JSON.stringify({
     to: "your-address@example.com",
@@ -213,6 +238,7 @@ await fetch("https://mail.copa-alma.com/api/send-entry-mail.php", {
 - `https://mail.copa-alma.com/api/test-send.html` が開ける
 - `config.php` の `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASSWORD` が正しい
 - `MAIL_FROM_ADDRESS` が実在し、SMTP認証アカウントと同じドメイン
+- `config.php` とVercelの `PHP_MAIL_API_TOKEN` が同じ値
 - `test-send.html` から `{ "success": true }` が返る
 - 宛先にテストメールが届く
 - Next.jsの `PHP_MAIL_API_URL` が `https://mail.copa-alma.com/api/send-entry-mail.php`
