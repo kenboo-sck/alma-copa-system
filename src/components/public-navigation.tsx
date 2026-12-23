@@ -35,7 +35,9 @@ function getBreadcrumbs(pathname: string) {
     crumbs.push({ label: "ENTRY", href: `/events/${eventId}/entry` });
   }
 
-  if (pathname.includes("/entry/individual")) {
+  if (eventId && pathname.endsWith("/results")) {
+    crumbs.push({ label: "対戦表・結果", href: pathname });
+  } else if (pathname.includes("/entry/individual")) {
     crumbs.push({ label: "個人申込", href: pathname });
   } else if (pathname.includes("/entry/representative")) {
     crumbs.push({ label: "代表者申込", href: pathname });
@@ -64,7 +66,7 @@ function getBackLink(pathname: string) {
     return { label: "ENTRYへ戻る", href: `/events/${eventId}/entry` };
   }
 
-  if (pathname.includes("/entry") && eventId) {
+  if ((pathname.includes("/entry") || pathname.endsWith("/results")) && eventId) {
     return { label: "大会情報へ戻る", href: `/events/${eventId}` };
   }
 
