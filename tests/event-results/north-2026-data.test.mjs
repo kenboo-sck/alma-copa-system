@@ -33,3 +33,8 @@ test("NORTH 2026 の eventId がリンク用の一覧にある", () => {
   assert.equal(copaAlmaNorth2026.eventId, "ojlChq1xqZq1k2PAWQSr");
   assert.ok(EVENT_IDS_WITH_RESULTS.includes(copaAlmaNorth2026.eventId));
 });
+
+test("NORTH 2026 は個人戦47カテゴリー・団体戦6カテゴリー", () => {
+  assert.equal(copaAlmaNorth2026.individual.length, 47);
+  assert.equal(copaAlmaNorth2026.teams.length, 6);
+});

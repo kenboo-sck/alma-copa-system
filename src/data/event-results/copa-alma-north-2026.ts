@@ -5,6 +5,8 @@ import type {
   LeagueMatch,
   PodiumEntry,
   ResultAthlete,
+  TeamCategory,
+  TeamEntry,
   TournamentMatch,
 } from "@/lib/event-results/types";
 
@@ -678,6 +680,219 @@ const giMenMaster: IndividualCategory[] = [
   },
 ];
 
+// ---- 女子Gi・男子No-Gi（大会結果 4/4） ----
+
+const giWomen: IndividualCategory[] = [
+  {
+    id: "gi-women-adult-white-rooster",
+    group: "gi-women",
+    division: "gi",
+    title: "女子Gi アダルト 白帯 ルースター級",
+    podium: [first("岡本陽菜", AFGB), second("香川 さくら", EBETSU), third("山本ゆあ", CHIBA)],
+    bracket: {
+      format: "league",
+      matches: [
+        league("26", "2マット26試合目", athlete("岡本陽菜", AFGB), athlete("香川 さくら", EBETSU)),
+        league("30", "2マット30試合目", athlete("岡本陽菜", AFGB), athlete("山本ゆあ", CHIBA)),
+        league("34", "2マット34試合目", athlete("香川 さくら", EBETSU), athlete("山本ゆあ", CHIBA)),
+      ],
+    },
+  },
+  {
+    id: "gi-women-m5-white-light-feather",
+    group: "gi-women",
+    division: "gi",
+    title: "女子Gi マスター5 白帯 ライトフェザー級",
+    podium: [first("杉原 綾子", OL)],
+    bracket: {
+      format: "tournament",
+      matches: [match("56", "2マット56試合目", slot("杉原 綾子", OL), slot("舘 文恵", AFGB))],
+    },
+    note: "大会結果には優勝者のみが記載されているため、試合の勝敗は掲載していません。",
+  },
+];
+
+const nogiMen: IndividualCategory[] = [
+  final2(
+    "nogi-beginner-light",
+    "男子No-Gi ビギナー ライト級",
+    "2マット58試合目",
+    athlete("春日 俊彦", "ELEVEN"),
+    athlete("舘村 立", HOMIES),
+    athlete("舘村 立", HOMIES),
+    "nogi-men",
+    "nogi",
+  ),
+  final2(
+    "nogi-beginner-open",
+    "男子No-Gi ビギナー 無差別級",
+    "2マット49試合目",
+    athlete("春日 俊彦", "ELEVEN"),
+    athlete("齋藤 研", GYMNA),
+    athlete("齋藤 研", GYMNA),
+    "nogi-men",
+    "nogi",
+  ),
+  {
+    id: "nogi-advance-feather",
+    group: "nogi-men",
+    division: "nogi",
+    title: "男子No-Gi アドバンス フェザー級",
+    podium: [
+      first("亀松 寛都", "フリー"),
+      second("尾崎 将都", AFGB),
+      third("梶原亮", GYMNA),
+      third("中村 郁哉", AFGB),
+    ],
+    bracket: {
+      format: "tournament",
+      matches: [
+        match("16", "1マット16試合目", slot("梶原亮", GYMNA), slot("尾崎 将都", AFGB)),
+        match("17", "1マット17試合目", slot("亀松 寛都", "フリー"), slot("中村 郁哉", AFGB)),
+        match("21", "1マット21試合目", from("16"), from("17")),
+      ],
+    },
+  },
+  final2(
+    "nogi-advance-open",
+    "男子No-Gi アドバンス 無差別級",
+    "1マット33試合目",
+    athlete("亀松 寛都", "フリー"),
+    athlete("藤根 光一朗", "diario"),
+    athlete("藤根 光一朗", "diario"),
+    "nogi-men",
+    "nogi",
+  ),
+];
+
+// ---- 団体戦（対戦表 S__61407245、結果 4/4） ----
+
+const TEAM_NOTE = "※メンバーはエントリー記載順。個人の対戦順を示すものではありません。";
+
+const team = (name: string, members: string[]): TeamEntry => ({ name, members });
+
+const TEIHEN = team("底辺柔術", ["中村 郁哉", "石塚 理", "三上 亮", "相澤 康太"]);
+const CHONBO = team("チームチョンボ", ["山本 晃平", "中山 蓮", "中地 峻", "加藤 雅之"]);
+const T4 = team("Tの4乗", ["久松 智徳", "山崎 達哉", "冨樫 輝樹", "須藤 民篤"]);
+
+const teams: TeamCategory[] = [
+  {
+    id: "team-nogi-men-advance",
+    title: "男子 NO-GI アドバンス",
+    matches: [
+      { id: "1", label: "第1試合", teams: [TEIHEN, CHONBO], winner: 0 },
+      { id: "3", label: "第3試合", teams: [TEIHEN, T4], winner: 1 },
+      { id: "5", label: "第5試合", teams: [CHONBO, T4], winner: 1 },
+    ],
+    podium: [
+      { place: 1, team: "Tの4乗" },
+      { place: 2, team: "底辺柔術" },
+      { place: 3, team: "チームチョンボ" },
+    ],
+    note: TEAM_NOTE,
+  },
+  {
+    id: "team-gi-men-advance",
+    title: "男子 GI アドバンス",
+    matches: [
+      {
+        id: "2",
+        label: "第2試合",
+        teams: [
+          team("チームオクトパス", ["堀内 智行", "冨谷 健", "青木 健", "高嶺 芙由葵"]),
+          team("F4", ["小林 和哉", "小暮 昌平", "三条 淳一", "遠藤 睦月"]),
+        ],
+        winner: 1,
+      },
+    ],
+    podium: [
+      { place: 1, team: "F4" },
+      { place: 2, team: "チームオクトパス" },
+    ],
+    note: TEAM_NOTE,
+  },
+  {
+    id: "team-gi-men-expert",
+    title: "男子 GI エキスパート",
+    matches: [
+      {
+        id: "6",
+        label: "第6試合",
+        teams: [
+          team("SHOW-ROLL", ["高田 亮輔", "阿部 圭祐", "佐藤 誠", "武村 富士夫"]),
+          team("ちいかわ", ["田中 衛", "板 棟加通", "小野 慎平", "若原 慧"]),
+        ],
+        winner: 1,
+      },
+    ],
+    podium: [
+      { place: 1, team: "ちいかわ" },
+      { place: 2, team: "SHOW-ROLL" },
+    ],
+    note: TEAM_NOTE,
+  },
+  {
+    id: "team-gi-women-advance",
+    title: "女子 GI アドバンス",
+    matches: [
+      {
+        id: "4",
+        label: "第4試合",
+        teams: [
+          team("オーバーリミット婦人部", ["小林 七海", "鴨田 育子", "坂本 佳江", "井伊 亜沙子"]),
+          team("ALMA婦人部", ["葛西 里美", "有働 友里", "橘井 千登世", "石塚 成美"]),
+        ],
+        winner: 1,
+      },
+    ],
+    podium: [
+      { place: 1, team: "ALMA婦人部" },
+      { place: 2, team: "オーバーリミット婦人部" },
+    ],
+    note: TEAM_NOTE,
+  },
+  {
+    id: "team-kids",
+    title: "キッズ",
+    matches: [
+      {
+        id: "7",
+        label: "第7試合",
+        teams: [
+          team("マルス ちびキッズ", ["三橋 結心", "田丸 りょうた", "黒田 桜羽", "打越 夢瑠"]),
+          team("AFG BUBS", ["石塚 栄輝", "橘井 麻央", "石塚 京輝", "進藤 虹輝"]),
+        ],
+        winner: 0,
+      },
+    ],
+    podium: [
+      { place: 1, team: "マルス ちびキッズ" },
+      { place: 2, team: "AFG BUBS" },
+    ],
+    note: TEAM_NOTE,
+  },
+  {
+    id: "team-youth",
+    title: "ユース",
+    matches: [
+      {
+        id: "8",
+        label: "第8試合",
+        teams: [
+          team("マルス マザコンキッズ", ["三橋 彩", "黒田 彩羽", "打越 夢羽斗", "高間 舜仁"]),
+          team("AFG BONDS", ["野口 真凪翔", "室谷 春輝", "水野 将太郎", "橘井 爽"]),
+        ],
+        winner: 0,
+      },
+    ],
+    podium: [
+      { place: 1, team: "マルス マザコンキッズ" },
+      { place: 2, team: "AFG BONDS" },
+    ],
+    note: TEAM_NOTE,
+  },
+];
+
 export const copaAlmaNorth2026: EventResults = {
   eventId: "ojlChq1xqZq1k2PAWQSr",
   eventTitle: "COPA ALMA NORTH 2026",
@@ -688,7 +903,7 @@ export const copaAlmaNorth2026: EventResults = {
     { id: "gi-women", label: "女子Gi" },
     { id: "nogi-men", label: "男子No-Gi" },
   ],
-  individual: [...kids, ...giMenAdult, ...giMenMaster],
-  teams: [],
+  individual: [...kids, ...giMenAdult, ...giMenMaster, ...giWomen, ...nogiMen],
+  teams,
   footnote: "個人戦47カテゴリー・団体戦6カテゴリー（欠場者を除く）",
 };
