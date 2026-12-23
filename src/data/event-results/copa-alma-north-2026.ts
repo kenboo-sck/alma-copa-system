@@ -267,6 +267,417 @@ const kids: IndividualCategory[] = [
   },
 ];
 
+// ---- 男子Gi ジュブナイル・アダルト（大会結果 2/4） ----
+
+const MURORAN = "パラエストラ室蘭";
+const HOMIES = "HOMIES ASAHIKAWA";
+const BK = "Bare Knuckles";
+const GYMNA = "ギムナシオン札幌";
+
+const giMenAdult: IndividualCategory[] = [
+  final2(
+    "gi-juvenile-blue-feather",
+    "ジュブナイル 青帯 フェザー級",
+    "2マット36試合目",
+    athlete("橋本 凜之介", "ONE1"),
+    athlete("室谷 一輝", AFGB),
+    athlete("室谷 一輝", AFGB),
+    "gi-men-adult",
+  ),
+  {
+    id: "gi-adult-white-rooster",
+    group: "gi-men-adult",
+    division: "gi",
+    title: "アダルト 白帯 ルースター級",
+    podium: [
+      first("長田弘起", MURORAN),
+      second("本間 優介", MURORAN),
+      third("ジェイ", CHIBA),
+    ],
+    bracket: {
+      format: "league",
+      matches: [
+        league("47", "2マット47試合目", athlete("ジェイ", CHIBA), athlete("長田弘起", MURORAN)),
+        league("51", "2マット51試合目", athlete("ジェイ", CHIBA), athlete("本間 優介", MURORAN)),
+        league("55", "2マット55試合目", athlete("長田弘起", MURORAN), athlete("本間 優介", MURORAN)),
+      ],
+    },
+  },
+  {
+    id: "gi-adult-white-light-feather",
+    group: "gi-men-adult",
+    division: "gi",
+    title: "アダルト 白帯 ライトフェザー級",
+    podium: [
+      first("亀森一徹", AFGB),
+      second("髙橋 直弥", "マルスジム"),
+      third("池田 大晟", OL),
+      third("小林 駿平", OL),
+    ],
+    bracket: {
+      format: "tournament",
+      matches: [
+        match("30", "1マット30試合目", slot("池田 大晟", OL), slot("カーン・ファルザーン", CHIBA)),
+        match("34", "1マット34試合目", slot("石森旭", "パラエストラ札幌"), slot("亀森一徹", AFGB)),
+        match("40", "1マット40試合目", slot("鈴木心海", BK), slot("髙橋 直弥", "マルスジム")),
+        match("44", "1マット44試合目", from("30"), from("34")),
+        match("46", "1マット46試合目", slot("小林 駿平", OL), from("40")),
+        match("50", "1マット50試合目", from("44"), from("46")),
+      ],
+    },
+  },
+  {
+    id: "gi-adult-white-feather",
+    group: "gi-men-adult",
+    division: "gi",
+    title: "アダルト 白帯 フェザー級",
+    podium: [
+      first("栗原 大樹", OL),
+      second("相笠拓斗", OL),
+      third("池野本諒", "藤柔術"),
+      third("三次 亮", HOMIES),
+    ],
+    bracket: {
+      format: "tournament",
+      matches: [
+        match("45", "1マット45試合目", slot("池野本諒", "藤柔術"), slot("犬飼未徠", OL)),
+        match("47", "1マット47試合目", slot("栗原 大樹", OL), slot("松本昂大", "ELEVEN")),
+        match("48", "1マット48試合目", slot("三次 亮", HOMIES), slot("Reynaldo Azarya", AFGB)),
+        match("51", "1マット51試合目", slot("相笠拓斗", OL), from("45")),
+        match("52", "1マット52試合目", from("47"), from("48")),
+        match("56", "1マット56試合目", from("51"), from("52")),
+      ],
+    },
+  },
+  final2(
+    "gi-adult-white-light",
+    "アダルト 白帯 ライト級",
+    "2マット41試合目",
+    athlete("白石 大晴", "ONE1"),
+    athlete("西尾友宏", "ELEVEN"),
+    athlete("白石 大晴", "ONE1"),
+    "gi-men-adult",
+  ),
+  {
+    id: "gi-adult-white-middle",
+    group: "gi-men-adult",
+    division: "gi",
+    title: "アダルト 白帯 ミドル級",
+    podium: [first("石川 智弥", GYMNA), second("鈴木謙心", BK), third("本間悠聖", OL)],
+    bracket: {
+      format: "tournament",
+      matches: [
+        match("53", "1マット53試合目", slot("石川 智弥", GYMNA), slot("上野晃明", MURORAN)),
+        match("54", "1マット54試合目", slot("鈴木謙心", BK), slot("本間悠聖", OL)),
+        match("58", "1マット58試合目", from("53"), from("54")),
+      ],
+    },
+  },
+  {
+    id: "gi-adult-white-open",
+    group: "gi-men-adult",
+    division: "gi",
+    title: "アダルト 白帯 無差別級",
+    podium: [
+      first("鈴木謙心", BK),
+      second("栗原 大樹", OL),
+      third("小林 駿平", OL),
+      third("相笠拓斗", OL),
+    ],
+    bracket: {
+      format: "tournament",
+      matches: [
+        match("21", "2マット21試合目", slot("上野晃明", MURORAN), slot("小林 駿平", OL)),
+        match("15", "2マット15試合目", slot("松本昂大", "ELEVEN"), slot("鈴木謙心", BK)),
+        match("17", "2マット17試合目", slot("池田 大晟", OL), slot("三次 亮", HOMIES)),
+        match("19", "2マット19試合目", slot("相笠拓斗", OL), slot("白石 大晴", "ONE1")),
+        match("22", "2マット22試合目", slot("本間悠聖", OL), from("15")),
+        match("24", "2マット24試合目", slot("栗原 大樹", OL), from("17")),
+        match("27", "2マット27試合目", slot("西尾友宏", "ELEVEN"), from("19")),
+        match("31", "2マット31試合目", from("21"), from("22")),
+        match("33", "2マット33試合目", from("24"), from("27")),
+        match("37", "2マット37試合目", from("31"), from("33")),
+      ],
+    },
+  },
+  {
+    id: "gi-adult-blue-feather",
+    group: "gi-men-adult",
+    division: "gi",
+    title: "アダルト 青帯 フェザー級",
+    podium: [first("氏家 崇晴", OL), second("尾崎 将都", AFGB), third("竹田翔", "藤柔術")],
+    bracket: {
+      format: "league",
+      matches: [
+        league("26", "1マット26試合目", athlete("氏家 崇晴", OL), athlete("竹田翔", "藤柔術")),
+        league("31", "1マット31試合目", athlete("氏家 崇晴", OL), athlete("尾崎 将都", AFGB)),
+        league("37", "1マット37試合目", athlete("竹田翔", "藤柔術"), athlete("尾崎 将都", AFGB)),
+      ],
+    },
+  },
+  {
+    id: "gi-adult-blue-light",
+    group: "gi-men-adult",
+    division: "gi",
+    title: "アダルト 青帯 ライト級",
+    podium: [first("広橋直也", OL), second("平野巧純", OL), third("佐藤大介", MURORAN)],
+    bracket: {
+      format: "league",
+      matches: [
+        league("16", "2マット16試合目", athlete("佐藤大介", MURORAN), athlete("平野巧純", OL)),
+        league("20", "2マット20試合目", athlete("佐藤大介", MURORAN), athlete("広橋直也", OL)),
+        league("25", "2マット25試合目", athlete("平野巧純", OL), athlete("広橋直也", OL)),
+      ],
+    },
+  },
+  final2(
+    "gi-adult-blue-middle",
+    "アダルト 青帯 ミドル級",
+    "1マット41試合目",
+    athlete("住吉 湧冴", CHIBA),
+    athlete("干場 嶺", OL),
+    athlete("干場 嶺", OL),
+    "gi-men-adult",
+  ),
+  {
+    id: "gi-adult-blue-open",
+    group: "gi-men-adult",
+    division: "gi",
+    title: "アダルト 青帯 無差別級",
+    podium: [
+      first("広橋直也", OL),
+      second("住吉 湧冴", CHIBA),
+      third("平野巧純", OL),
+      third("干場 嶺", OL),
+    ],
+    bracket: {
+      format: "tournament",
+      matches: [
+        match("45", "2マット45試合目", slot("氏家 崇晴", OL), slot("住吉 湧冴", CHIBA)),
+        match("46", "2マット46試合目", slot("佐藤大介", MURORAN), slot("平野巧純", OL)),
+        match("48", "2マット48試合目", slot("畠山拓実", CHIBA), slot("干場 嶺", OL)),
+        match("52", "2マット52試合目", from("45"), from("46")),
+        match("53", "2マット53試合目", slot("広橋直也", OL), from("48")),
+        match("57", "2マット57試合目", from("52"), from("53")),
+      ],
+    },
+  },
+];
+
+// ---- 男子Gi マスター（大会結果 3/4） ----
+
+const MISMATCH_NOTE =
+  "組み合わせ表と大会結果の選手が一致しないため、試合ごとの勝敗は掲載していません（当日の変更によるものと思われます）。";
+
+const giMenMaster: IndividualCategory[] = [
+  final2(
+    "gi-m1-white-middle",
+    "マスター1 白帯 ミドル級",
+    "1マット55試合目",
+    athlete("尾坂 優斗", OL),
+    athlete("高橋啓吾", AFGB),
+    athlete("高橋啓吾", AFGB),
+    "gi-men-master",
+  ),
+  final2(
+    "gi-m1-white-medium-heavy",
+    "マスター1 白帯 ミディアムヘビー級",
+    "2マット13試合目",
+    athlete("北村日", CHIBA),
+    athlete("藤田 法", "ELEVEN"),
+    athlete("北村日", CHIBA),
+    "gi-men-master",
+  ),
+  final2(
+    "gi-m1-white-ultra-heavy",
+    "マスター1 白帯 ウルトラヘビー級",
+    "1マット15試合目",
+    athlete("齋藤 研", GYMNA),
+    athlete("ウィトーン", CHIBA),
+    athlete("ウィトーン", CHIBA),
+    "gi-men-master",
+  ),
+  {
+    id: "gi-m1-white-open",
+    group: "gi-men-master",
+    division: "gi",
+    title: "マスター1 白帯 無差別級",
+    podium: [first("高橋啓吾", AFGB), second("齋藤 研", GYMNA), third("北村日", CHIBA)],
+    bracket: {
+      format: "tournament",
+      matches: [match("28", "2マット28試合目", slot("北村日", CHIBA), slot("齋藤 研", GYMNA))],
+    },
+    note: MISMATCH_NOTE,
+  },
+  {
+    id: "gi-m1-blue-light-feather",
+    group: "gi-men-master",
+    division: "gi",
+    title: "マスター1 青帯 ライトフェザー級",
+    podium: [first("竹下直生", CHIBA), second("梶原亮", GYMNA), third("高橋 光", OL)],
+    bracket: {
+      format: "league",
+      matches: [
+        league("43", "2マット43試合目", athlete("梶原亮", GYMNA), athlete("高橋 光", OL)),
+        league("50", "2マット50試合目", athlete("梶原亮", GYMNA), athlete("竹下直生", CHIBA)),
+        league("54", "2マット54試合目", athlete("高橋 光", OL), athlete("竹下直生", CHIBA)),
+      ],
+    },
+  },
+  {
+    id: "gi-m1-blue-light",
+    group: "gi-men-master",
+    division: "gi",
+    title: "マスター1 青帯 ライト級",
+    podium: [first("畠山拓実", CHIBA), second("阿部 翼", HOMIES), third("三鍋 匡隆", OL)],
+    bracket: {
+      format: "league",
+      matches: [
+        league("19", "1マット19試合目", athlete("阿部 翼", HOMIES), athlete("畠山拓実", CHIBA)),
+        league("25", "1マット25試合目", athlete("阿部 翼", HOMIES), athlete("三鍋 匡隆", OL)),
+        league("29", "1マット29試合目", athlete("畠山拓実", CHIBA), athlete("三鍋 匡隆", OL)),
+      ],
+    },
+  },
+  {
+    id: "gi-m1-purple-feather",
+    group: "gi-men-master",
+    division: "gi",
+    title: "マスター1 紫帯 フェザー級",
+    podium: [first("山川賢誠", "ELEVEN"), second("中村 郁哉", AFGB), third("田中啓介", OL)],
+    bracket: {
+      format: "league",
+      matches: [
+        league("32", "2マット32試合目", athlete("田中啓介", OL), athlete("中村 郁哉", AFGB)),
+        league("38", "2マット38試合目", athlete("田中啓介", OL), athlete("山川賢誠", "ELEVEN")),
+        league("42", "2マット42試合目", athlete("中村 郁哉", AFGB), athlete("山川賢誠", "ELEVEN")),
+      ],
+    },
+  },
+  final2(
+    "gi-m1-purple-open",
+    "マスター1 紫帯 無差別級",
+    "1マット20試合目",
+    athlete("田中啓介", OL),
+    athlete("芳川栄治", "PUREBRED札幌"),
+    athlete("田中啓介", OL),
+    "gi-men-master",
+  ),
+  {
+    id: "gi-m2-white-light-feather",
+    group: "gi-men-master",
+    division: "gi",
+    title: "マスター2 白帯 ライトフェザー級",
+    podium: [first("髙村 知明", "フリー"), second("後藤 雄大", "ELEVEN"), third("沼田剛志", "マルスジム")],
+    bracket: {
+      format: "league",
+      matches: [
+        league("38", "1マット38試合目", athlete("後藤 雄大", "ELEVEN"), athlete("髙村 知明", "フリー")),
+        league("42", "1マット42試合目", athlete("後藤 雄大", "ELEVEN"), athlete("沼田剛志", "マルスジム")),
+        league("49", "1マット49試合目", athlete("髙村 知明", "フリー"), athlete("沼田剛志", "マルスジム")),
+      ],
+    },
+  },
+  final2(
+    "gi-m2-white-feather",
+    "マスター2 白帯 フェザー級",
+    "1マット36試合目",
+    athlete("小林 敬二朗", OL),
+    athlete("水口遼人", "ARMSジム"),
+    athlete("水口遼人", "ARMSジム"),
+    "gi-men-master",
+  ),
+  {
+    id: "gi-m2-white-light",
+    group: "gi-men-master",
+    division: "gi",
+    title: "マスター2 白帯 ライト級",
+    podium: [
+      first("曳田 剛", "ALMA FIGHT GYM BASE ROSA"),
+      second("舘村 立", HOMIES),
+      third("伊藤 寛人", OL),
+      third("立野太基", "ONE1"),
+    ],
+    bracket: {
+      format: "tournament",
+      matches: [
+        match("35", "2マット35試合目", slot("曳田 剛", "ALMA FIGHT GYM BASE ROSA"), slot("山石義明", "フリー")),
+        match("39", "2マット39試合目", slot("伊藤 寛人", OL), slot("舘村 立", HOMIES)),
+        match("40", "2マット40試合目", slot("立野太基", "ONE1"), from("35")),
+        match("44", "2マット44試合目", from("39"), from("40")),
+      ],
+    },
+  },
+  {
+    id: "gi-m2-white-open",
+    group: "gi-men-master",
+    division: "gi",
+    title: "マスター2 白帯 無差別級",
+    podium: [
+      first("ウィトーン", CHIBA),
+      second("工藤 一彦", "ELEVEN"),
+      third("舘村 立", HOMIES),
+      third("立野太基", "ONE1"),
+    ],
+    bracket: {
+      format: "tournament",
+      matches: [
+        match("23", "1マット23試合目", slot("髙村 知明", "フリー"), slot("舘村 立", HOMIES)),
+        match("24", "1マット24試合目", slot("ウィトーン", CHIBA), slot("曳田 剛", "ALMA FIGHT GYM BASE ROSA")),
+        match("27", "1マット27試合目", slot("伊藤 寛人", OL), from("23")),
+        match("28", "1マット28試合目", slot("立野太基", "ONE1"), from("24")),
+        match("32", "1マット32試合目", from("27"), from("28")),
+      ],
+    },
+    note: MISMATCH_NOTE,
+  },
+  {
+    id: "gi-m3-white-feather",
+    group: "gi-men-master",
+    division: "gi",
+    title: "マスター3 白帯 フェザー級",
+    podium: [first("深澤 孝介", AFGB), second("安達 一城", OL), third("山口保弘", "ELEVEN")],
+    bracket: {
+      format: "league",
+      matches: [
+        league("14", "1マット14試合目", athlete("安達 一城", OL), athlete("深澤 孝介", AFGB)),
+        league("18", "1マット18試合目", athlete("安達 一城", OL), athlete("山口保弘", "ELEVEN")),
+        league("22", "1マット22試合目", athlete("深澤 孝介", AFGB), athlete("山口保弘", "ELEVEN")),
+      ],
+    },
+  },
+  {
+    id: "gi-m3-blue-light",
+    group: "gi-men-master",
+    division: "gi",
+    title: "マスター3 青帯 ライト級",
+    podium: [first("鈴木 俊理", CHIBA), second("遠藤 敦", HOMIES), third("湯浅 良介", OL)],
+    bracket: {
+      format: "league",
+      matches: [
+        league("35", "1マット35試合目", athlete("遠藤 敦", HOMIES), athlete("鈴木 俊理", CHIBA)),
+        league("39", "1マット39試合目", athlete("遠藤 敦", HOMIES), athlete("湯浅 良介", OL)),
+        league("43", "1マット43試合目", athlete("鈴木 俊理", CHIBA), athlete("湯浅 良介", OL)),
+      ],
+    },
+  },
+  {
+    id: "gi-m4-white-light-feather",
+    group: "gi-men-master",
+    division: "gi",
+    title: "マスター4 白帯 ライトフェザー級",
+    podium: [first("赤川 真人", AFGB), second("中村 昌嗣", CHIBA), third("青木 健", AFGB)],
+    bracket: {
+      format: "league",
+      matches: [
+        league("14", "2マット14試合目", athlete("青木 健", AFGB), athlete("赤川 真人", AFGB)),
+        league("18", "2マット18試合目", athlete("青木 健", AFGB), athlete("中村 昌嗣", CHIBA)),
+        league("23", "2マット23試合目", athlete("赤川 真人", AFGB), athlete("中村 昌嗣", CHIBA)),
+      ],
+    },
+  },
+];
+
 export const copaAlmaNorth2026: EventResults = {
   eventId: "ojlChq1xqZq1k2PAWQSr",
   eventTitle: "COPA ALMA NORTH 2026",
@@ -277,7 +688,7 @@ export const copaAlmaNorth2026: EventResults = {
     { id: "gi-women", label: "女子Gi" },
     { id: "nogi-men", label: "男子No-Gi" },
   ],
-  individual: [...kids],
+  individual: [...kids, ...giMenAdult, ...giMenMaster],
   teams: [],
   footnote: "個人戦47カテゴリー・団体戦6カテゴリー（欠場者を除く）",
 };
