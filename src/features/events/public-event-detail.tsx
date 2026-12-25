@@ -4,6 +4,7 @@ import Link from "next/link";
 import { doc, onSnapshot } from "firebase/firestore";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 
+import { EVENT_IDS_WITH_RESULTS } from "@/data/event-results/event-ids";
 import { OPEN_CLASS_FEE } from "@/lib/entries/entry-divisions";
 import { db } from "@/lib/firebase/client";
 import { collections } from "@/lib/firebase/collections";
@@ -298,6 +299,14 @@ export function PublicEventDetail({ eventId }: PublicEventDetailProps) {
                   エントリーリスト
                 </Link>
               ) : null}
+              {EVENT_IDS_WITH_RESULTS.includes(event.id) ? (
+                <Link
+                  href={`/events/${event.id}/results`}
+                  className="inline-flex min-h-12 w-full items-center justify-center rounded-md border border-alma-gold/60 bg-black/30 px-6 py-3 text-sm font-bold tracking-[0.12em] text-alma-gold transition hover:bg-alma-gold/10 sm:w-auto"
+                >
+                  対戦表・結果
+                </Link>
+              ) : null}
               <span className="text-xs font-semibold uppercase tracking-[0.22em] text-zinc-400">
                 COPA ALMA Official Event
               </span>
@@ -491,6 +500,24 @@ export function PublicEventDetail({ eventId }: PublicEventDetailProps) {
                   </span>
                   <span className="mt-1 block text-base font-bold text-white">
                     エントリーリストを見る
+                  </span>
+                </span>
+                <span className="text-alma-gold" aria-hidden="true">
+                  →
+                </span>
+              </Link>
+            ) : null}
+            {EVENT_IDS_WITH_RESULTS.includes(event.id) ? (
+              <Link
+                href={`/events/${event.id}/results`}
+                className="mt-4 flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 transition hover:border-alma-gold/60"
+              >
+                <span>
+                  <span className="block text-xs font-semibold uppercase tracking-[0.28em] text-alma-gold/90">
+                    Results
+                  </span>
+                  <span className="mt-1 block text-base font-bold text-white">
+                    対戦表・結果を見る
                   </span>
                 </span>
                 <span className="text-alma-gold" aria-hidden="true">
