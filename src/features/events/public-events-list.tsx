@@ -4,6 +4,7 @@ import Link from "next/link";
 import { collection, onSnapshot, query, where } from "firebase/firestore";
 import { useEffect, useMemo, useState } from "react";
 
+import { EVENT_IDS_WITH_RESULTS } from "@/data/event-results/event-ids";
 import { db } from "@/lib/firebase/client";
 import { collections } from "@/lib/firebase/collections";
 import {
@@ -204,13 +205,23 @@ export function PublicEventsList() {
                         <p className="text-sm text-zinc-400">
                           受付状態: <span className="font-semibold text-white">{entryState.label}</span>
                         </p>
-                        <Link
-                          href={`/events/${event.id}`}
-                          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-alma-gold px-5 py-3 text-sm font-semibold text-black transition hover:bg-[#d7b760]"
-                        >
-                          <TrophyIcon size={16} />
-                          詳細を見る
-                        </Link>
+                        <div className="flex flex-col gap-3 sm:flex-row">
+                          {EVENT_IDS_WITH_RESULTS.includes(event.id) ? (
+                            <Link
+                              href={`/events/${event.id}/results`}
+                              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-alma-gold/60 bg-black/30 px-5 py-3 text-sm font-semibold text-alma-gold transition hover:bg-alma-gold/10"
+                            >
+                              対戦表・結果
+                            </Link>
+                          ) : null}
+                          <Link
+                            href={`/events/${event.id}`}
+                            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-alma-gold px-5 py-3 text-sm font-semibold text-black transition hover:bg-[#d7b760]"
+                          >
+                            <TrophyIcon size={16} />
+                            詳細を見る
+                          </Link>
+                        </div>
                       </div>
                     </div>
                   </div>
