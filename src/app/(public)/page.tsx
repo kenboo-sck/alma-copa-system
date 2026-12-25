@@ -58,7 +58,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-6">
-            <PublicEventsList />
+            <PublicEventsList layout="home" />
           </div>
         </div>
       </section>
